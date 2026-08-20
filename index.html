@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A simple dashboard for tracking job applications." />
+    <title>ApplyFlow | Job Application Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CAREER DASHBOARD</p>
+          <h1>ApplyFlow</h1>
+        </div>
+        <button class="icon-button" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">STAY ON TOP OF YOUR SEARCH</p>
+          <h2>Turn every application into your next opportunity.</h2>
+        </div>
+        <button class="primary-button" id="openFormButton">+ Add application</button>
+      </section>
+
+      <section class="stats" aria-label="Application summary">
+        <article class="stat-card"><span>Total applications</span><strong id="totalCount">0</strong></article>
+        <article class="stat-card accent"><span>Interviews</span><strong id="interviewCount">0</strong></article>
+        <article class="stat-card success"><span>Offers</span><strong id="offerCount">0</strong></article>
+        <article class="stat-card muted"><span>Response rate</span><strong id="responseRate">0%</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Applications</h2>
+            <p id="applicationDescription">Keep a clear view of every role.</p>
+          </div>
+          <select id="statusFilter" aria-label="Filter applications by status">
+            <option value="All">All statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Date applied</th><th>Notes</th><th aria-label="Actions"></th></tr></thead>
+            <tbody id="applicationList"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">✦</div>
+          <h3>No applications here yet</h3>
+          <p>Add your first role to start tracking your job search.</p>
+          <button class="secondary-button" id="emptyAddButton">Add application</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="applicationDialog">
+      <form id="applicationForm" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow" id="formEyebrow">NEW APPLICATION</p><h2 id="formTitle">Add an application</h2></div><button class="close-button" type="button" id="closeFormButton" aria-label="Close form">×</button></div>
+        <input type="hidden" id="applicationId" />
+        <div class="form-grid">
+          <label>Company<input id="company" required maxlength="60" placeholder="e.g. Acme Inc." /></label>
+          <label>Role<input id="role" required maxlength="80" placeholder="e.g. Frontend Developer" /></label>
+          <label>Status<select id="status"><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label>
+          <label>Date applied<input id="dateApplied" type="date" required /></label>
+          <label class="full-width">Notes<textarea id="notes" maxlength="240" placeholder="Recruiter name, next step, or anything useful..."></textarea></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="cancelButton">Cancel</button><button class="primary-button" type="submit">Save application</button></div>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
